@@ -192,8 +192,8 @@ class Tracker:
         """Fetches the static's reports, renders the image and publishes it."""
         cfg = self.cfg
         zone_id, encounter_id = cfg["zone_id"], cfg.get("encounter_id")
-        reports = self.api.report_list(cfg["fflogs"]["static_id"], zone_id,
-                                       cfg["fflogs"].get("raid_team_id"))
+        reports = self.api.report_list(cfg["fflogs"]["static_id"], None,
+                               cfg["fflogs"].get("raid_team_id"))
 
         # Only download reports that are new or have grown since the last update.
         loaded, to_fetch = [], []
